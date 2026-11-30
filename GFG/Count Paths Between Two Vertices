@@ -1,0 +1,25 @@
+#include <vector>
+using namespace std;
+
+class Solution {
+    const int MOD = 1e9 + 7;
+
+    int dfs(int curr, int target, vector<vector<int>> &adj, vector<int> &dp) {
+        if (curr == target) return 1;
+        if (dp[curr] != -1) return dp[curr];
+
+        long long totalPaths = 0;
+        for (int neighbor : adj[curr]) {
+            totalPaths = (totalPaths + dfs(neighbor, target, adj, dp)) % MOD;
+        }
+
+        return dp[curr] = totalPaths;
+    }
+
+public:
+    int countPaths(vector<vector<int>> &adj, int u, int v) {
+        int n = adj.size();
+        vector<int> dp(n, -1);
+        return dfs(u, v, adj, dp);
+    }
+};
