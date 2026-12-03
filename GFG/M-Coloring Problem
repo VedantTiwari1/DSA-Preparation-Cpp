@@ -1,0 +1,38 @@
+class Solution {
+private:
+    bool isSafe(int node, int color, const vector<vector<int>>& adj, const vector<int>& colorArr) {
+        for (int nbr : adj[node]) {
+            if (colorArr[nbr] == color) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool solve(int node, int V, int m, const vector<vector<int>>& adj, vector<int>& colorArr) {
+        if (node == V) {
+            return true;
+        }
+
+        for (int c = 1; c <= m; ++c) {
+            if (isSafe(node, c, adj, colorArr)) {
+                colorArr[node] = c;
+                if (solve(node + 1, V, m, adj, colorArr)) {
+                    return true;
+                }
+                colorArr[node] = 0; // backtrack
+            }
+        }
+
+        return false;
+    }
+
+public:
+    bool graphColoring(vector<vector<int>> &adj, int m) {
+        int V = static_cast<int>(adj.size());
+        if (m <= 0) return false;
+
+        vector<int> colorArr(V, 0);
+        return solve(0, V, m, adj, colorArr);
+    }
+};
