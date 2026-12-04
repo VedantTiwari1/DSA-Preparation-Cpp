@@ -1,0 +1,38 @@
+class Solution {
+  private:
+    bool dfs(int u, vector<vector<int>>& adj, vector<bool>& visited, vector<bool>& inPath) {
+        visited[u] = true;
+        inPath[u] = true;
+
+        for (int v : adj[u]) {
+            if (!visited[v]) {
+                if (dfs(v, adj, visited, inPath)) {
+                    return true;
+                }
+            } else if (inPath[v]) {
+                // Found a back edge to a node in the current recursion path
+                return true;
+            }
+        }
+
+        inPath[u] = false; // Backtrack
+        return false;
+    }
+
+  public:
+    bool isCyclic(vector<vector<int>>& adj) {
+        int V = adj.size();
+        vector<bool> visited(V, false);
+        vector<bool> inPath(V, false);
+
+        for (int i = 0; i < V; i++) {
+            if (!visited[i]) {
+                if (dfs(i, adj, visited, inPath)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+};
