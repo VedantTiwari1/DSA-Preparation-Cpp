@@ -1,0 +1,33 @@
+class Solution {
+  public:
+    int primMST(vector<vector<vector<int>>> &adj) {
+        int V = adj.size();
+        vector<bool> visited(V, false);
+        
+        // Min-heap storing {weight, vertex}
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+        
+        pq.push({0, 0});
+        int mstWeight = 0;
+        
+        while (!pq.empty()) {
+            auto [wt, u] = pq.top();
+            pq.pop();
+            
+            if (visited[u]) continue;
+            
+            visited[u] = true;
+            mstWeight += wt;
+            
+            for (const auto &edge : adj[u]) {
+                int v = edge[0];
+                int edgeWt = edge[1];
+                if (!visited[v]) {
+                    pq.push({edgeWt, v});
+                }
+            }
+        }
+        
+        return mstWeight;
+    }
+};
