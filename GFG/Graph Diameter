@@ -1,0 +1,43 @@
+class Solution {
+  private:
+    pair<int, int> bfs(int start, int n, const vector<vector<int>>& adj) {
+        vector<int> dist(n, -1);
+        queue<int> q;
+        
+        dist[start] = 0;
+        q.push(start);
+        
+        int farthestNode = start;
+        int maxDist = 0;
+        
+        while (!q.empty()) {
+            int curr = q.front();
+            q.pop();
+            
+            if (dist[curr] > maxDist) {
+                maxDist = dist[curr];
+                farthestNode = curr;
+            }
+            
+            for (int neighbor : adj[curr]) {
+                if (dist[neighbor] == -1) {
+                    dist[neighbor] = dist[curr] + 1;
+                    q.push(neighbor);
+                }
+            }
+        }
+        
+        return {farthestNode, maxDist};
+    }
+
+  public:
+    int diameter(vector<vector<int>>& adj) {
+        int n = static_cast<int>(adj.size());
+        if (n <= 1) return 0;
+        
+        auto [u, _] = bfs(0, n, adj);
+        auto [v, diam] = bfs(u, n, adj);
+        
+        return diam;
+    }
+};
