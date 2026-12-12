@@ -1,0 +1,52 @@
+#include <vector>
+#include <queue>
+using namespace std;
+
+class Solution {
+public:
+    vector<int> minHeightRoot(vector<vector<int>>& adj) {
+        int n = static_cast<int>(adj.size());
+        if (n == 0) return {};
+        if (n <= 2) {
+            vector<int> ans(n);
+            for (int i = 0; i < n; ++i) ans[i] = i;
+            return ans;
+        }
+
+        vector<int> deg(n, 0);
+        queue<int> q;
+
+        for (int u = 0; u < n; ++u) {
+            deg[u] = static_cast<int>(adj[u].size());
+            if (deg[u] == 1) {
+                q.push(u);
+            }
+        }
+
+        int remaining = n;
+        while (remaining > 2) {
+            int sz = static_cast<int>(q.size());
+            remaining -= sz;
+
+            for (int i = 0; i < sz; ++i) {
+                int u = q.front();
+                q.pop();
+
+                for (int v : adj[u]) {
+                    --deg[v];
+                    if (deg[v] == 1) {
+                        q.push(v);
+                    }
+                }
+            }
+        }
+
+        vector<int> result;
+        result.reserve(q.size());
+        while (!q.empty()) {
+            result.push_back(q.front());
+            q.pop();
+        }
+        return result;
+    }
+};
