@@ -1,0 +1,56 @@
+class Solution {
+private:
+    void dfs(int node, vector<vector<int>>& adj, vector<bool>& visited) {
+        visited[node] = true;
+        for (int neighbor : adj[node]) {
+            if (!visited[neighbor]) {
+                dfs(neighbor, adj, visited);
+            }
+        }
+    }
+
+    bool isConnected(int n, vector<vector<int>>& adj) {
+        int start = -1;
+        for (int i = 0; i < n; i++) {
+            if (!adj[i].empty()) {
+                start = i;
+                break;
+            }
+        }
+
+        // Graph has no edges at all
+        if (start == -1) return true;
+
+        vector<bool> visited(n, false);
+        dfs(start, adj, visited);
+
+        // Every vertex with degree > 0 must be visited
+        for (int i = 0; i < n; i++) {
+            if (!adj[i].empty() && !visited[i]) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+public:
+    int isEulerCircuit(vector<vector<int>>& adj) {
+        int n = adj.size();
+
+        if (!isConnected(n, adj)) {
+            return 0;
+        }
+
+        int oddDegreeCount = 0;
+        for (int i = 0; i < n; i++) {
+            if (adj[i].size() % 2 != 0) {
+                oddDegreeCount++;
+            }
+        }
+
+        if (oddDegreeCount == 0) return 2; // Euler Circuit
+        if (oddDegreeCount == 2) return 1; // Euler Path
+        return 0;                          // Neither
+    }
+};
