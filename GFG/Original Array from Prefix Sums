@@ -1,0 +1,9 @@
+class Solution {
+public:
+    vector<int> decodeArray(vector<int> &presum) {
+        for (int i = (int)presum.size() - 1; i >= 1; i--) {
+            presum[i] -= presum[i - 1];
+        }
+        return presum;
+    }
+};
