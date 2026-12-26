@@ -1,0 +1,39 @@
+class Solution {
+public:
+    int minDeques(vector<int>& arr) {
+        int n = arr.size();
+        vector<pair<int, int>> sorted_arr(n);
+        
+        // Store {value, original_index}
+        for (int i = 0; i < n; i++) {
+            sorted_arr[i] = {arr[i], i};
+        }
+        
+        // Sort by element value
+        sort(sorted_arr.begin(), sorted_arr.end());
+        
+        int deques = 1;
+        int prev_idx = sorted_arr[0].second;
+        bool decreasing = true; // Current deque is in the 'push_front' phase
+        
+        for (int i = 1; i < n; i++) {
+            int curr_idx = sorted_arr[i].second;
+            
+            if (decreasing) {
+                if (curr_idx > prev_idx) {
+                    // Transition from decreasing (push_front) to increasing (push_back)
+                    decreasing = false;
+                }
+            } else {
+                if (curr_idx < prev_idx) {
+                    // Cannot continue increasing; must start a new deque
+                    deques++;
+                    decreasing = true;
+                }
+            }
+            prev_idx = curr_idx;
+        }
+        
+        return deques;
+    }
+};
